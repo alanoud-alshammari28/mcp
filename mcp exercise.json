@@ -1,0 +1,174 @@
+{
+  "name": "mcp exercise",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "3913ab0c-88cc-49d3-abb4-02045c76d9f3"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e1c1f8a2-7572-4b56-9976-0d73516720d7",
+      "name": "MCP Server Trigger",
+      "webhookId": "3913ab0c-88cc-49d3-abb4-02045c76d9f3"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rWp8Zk2_1jTfXULFCw_QFLKgkO3DCTPrlQ1JQTtCGI0",
+          "mode": "list",
+          "cachedResultName": "sales _mcp ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rWp8Zk2_1jTfXULFCw_QFLKgkO3DCTPrlQ1JQTtCGI0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rWp8Zk2_1jTfXULFCw_QFLKgkO3DCTPrlQ1JQTtCGI0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -176,
+        224
+      ],
+      "id": "c4d5bd92-c687-4173-b919-f798238e9680",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zl5yr6m3whbThzr9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rWp8Zk2_1jTfXULFCw_QFLKgkO3DCTPrlQ1JQTtCGI0",
+          "mode": "list",
+          "cachedResultName": "sales _mcp ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rWp8Zk2_1jTfXULFCw_QFLKgkO3DCTPrlQ1JQTtCGI0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rWp8Zk2_1jTfXULFCw_QFLKgkO3DCTPrlQ1JQTtCGI0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Region",
+              "displayName": "Region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sales",
+              "displayName": "Sales",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        208
+      ],
+      "id": "029f0408-ee2b-4e62-a67b-242aa7965344",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zl5yr6m3whbThzr9",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c70e8346-e3cc-46bf-9f0b-1de37a17df3a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5fe0f2774016aefb0a1588c8eded899caa97737cc905fc411619df45c5fa100d"
+  },
+  "nodeGroups": [],
+  "id": "TWGNSE4ZDGNiSXK3",
+  "tags": []
+}
